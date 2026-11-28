@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Network Automation Intent Manifest",
+  "type": "object",
+  "required": [
+    "intent_id",
+    "site_code",
+    "topology",
+    "vlan_id",
+    "local_asn",
+    "environment",
+    "owner_team"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "intent_id": { "type": "string", "minLength": 3, "maxLength": 64 },
+    "site_code": { "type": "string", "minLength": 2, "maxLength": 32 },
+    "topology": { "enum": ["leaf-spine", "transit-peering", "campus-fabric"] },
+    "vlan_id": { "type": "integer", "minimum": 2, "maximum": 4094 },
+    "local_asn": { "type": "integer", "minimum": 64512, "maximum": 65534 },
+    "environment": { "enum": ["staging", "production"] },
+    "owner_team": { "type": "string", "minLength": 2, "maxLength": 64 }
+  }
+}

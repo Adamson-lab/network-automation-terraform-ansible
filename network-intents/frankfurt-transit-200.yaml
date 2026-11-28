@@ -1,0 +1,7 @@
+intent_id: net-fra-tp-200
+site_code: fra01
+topology: transit-peering
+vlan_id: 200
+local_asn: 65200
+environment: production
+owner_team: core-routing-eu

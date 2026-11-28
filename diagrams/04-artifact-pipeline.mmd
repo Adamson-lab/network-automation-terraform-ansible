@@ -1,0 +1,7 @@
+flowchart LR
+    Yaml["network-intents/*.yaml"] --> Parser["parse_intent_yaml"]
+    Parser --> Validator["validate_intent"]
+    Validator --> Compiler["compile_intents"]
+    Compiler --> Tf["generated/terraform-tfvars/*.tfvars.json"]
+    Compiler --> Ans["generated/ansible-vars/*.json"]
+    Compiler --> Ledger["AutomationAuditChain"]

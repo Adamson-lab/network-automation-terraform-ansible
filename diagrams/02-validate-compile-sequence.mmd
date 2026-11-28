@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant Op as Operator or CI
+    participant CLI as netauto.cli
+    participant Chain as AutomationAuditChain
+    participant Gen as generated/
+
+    Op->>CLI: validate network-intents/*.yaml
+    alt Invalid VLAN, ASN, topology, or environment
+        CLI-->>Op: exit 1 with error list
+    else Valid intent manifest
+        CLI->>Gen: write sorted tfvars.json and ansible json
+        CLI->>Chain: append(compiled_network_intent)
+        Chain-->>CLI: verified record_hash
+        CLI-->>Op: exit 0 with compilation summary
+    end

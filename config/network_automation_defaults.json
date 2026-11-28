@@ -1,0 +1,9 @@
+{
+  "min_vlan_id": 2,
+  "max_vlan_id": 4094,
+  "min_private_asn": 64512,
+  "max_private_asn": 65534,
+  "allowed_topologies": ["leaf-spine", "transit-peering", "campus-fabric"],
+  "allowed_environments": ["staging", "production"],
+  "default_mtu": 9000
+}

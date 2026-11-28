@@ -1,0 +1,8 @@
+---
+- name: Apply validated network fabric intent variables
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  roles:
+    - role: bgp_peering
+    - role: vlan_segment

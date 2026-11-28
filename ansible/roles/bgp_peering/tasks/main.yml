@@ -1,0 +1,6 @@
+---
+- name: Render BGP peering configuration preview from compiled intent vars
+  ansible.builtin.template:
+    src: bgp_neighbor.conf.j2
+    dest: "/tmp/bgp_{{ intent_id | default('default') }}.conf"
+  when: local_asn is defined

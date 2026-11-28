@@ -1,0 +1,6 @@
+---
+- name: Render VLAN segment configuration preview from compiled intent vars
+  ansible.builtin.template:
+    src: vlan_segment.conf.j2
+    dest: "/tmp/vlan_{{ vlan_id | default(100) }}.conf"
+  when: vlan_id is defined

@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Authored
+    Authored --> Validated: validate_intent() passes
+    Authored --> Rejected: schema or VLAN/ASN check fails
+    Validated --> Compiled: compile_intents() writes outputs
+    Compiled --> Verified: AutomationAuditChain.verify() ok
+    Rejected --> [*]
+    Verified --> [*]

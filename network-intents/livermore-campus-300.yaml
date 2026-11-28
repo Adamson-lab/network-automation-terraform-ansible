@@ -1,0 +1,7 @@
+intent_id: net-lvk-cf-300
+site_code: lvk01
+topology: campus-fabric
+vlan_id: 300
+local_asn: 65300
+environment: staging
+owner_team: campus-net-us

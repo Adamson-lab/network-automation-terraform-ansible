@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph IntentLayer["Intent Manifests and Contract"]
+        Intents["network-intents/*.yaml"]
+        Schema["schema/network_intent.schema.json"]
+    end
+
+    subgraph AutomationEngine["Validation and Compilation"]
+        CLI["netauto.cli"]
+        Chain["AutomationAuditChain"]
+        Intents --> CLI
+        CLI --> Chain
+    end
+
+    subgraph ExecutionTargets["Terraform and Ansible Outputs"]
+        TfVars["generated/terraform-tfvars/*.tfvars.json"]
+        AnsVars["generated/ansible-vars/*.json"]
+        TfMods["infra/modules/* & infra/stacks/network-automation"]
+        AnsPlay["ansible/playbooks/apply_fabric_intent.yml"]
+        CLI --> TfVars
+        CLI --> AnsVars
+        TfVars --> TfMods
+        AnsVars --> AnsPlay
+    end
+
+    Schema --> CLI

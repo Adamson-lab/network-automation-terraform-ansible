@@ -1,0 +1,9 @@
+{
+  "environment": "production",
+  "intent_id": "net-lagos-ls-100",
+  "local_asn": 65100,
+  "owner_team": "net-automation-lagos",
+  "site_code": "los01",
+  "topology": "leaf-spine",
+  "vlan_id": 100
+}

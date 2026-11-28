@@ -1,0 +1,7 @@
+intent_id: net-lagos-ls-100
+site_code: los01
+topology: leaf-spine
+vlan_id: 100
+local_asn: 65100
+environment: production
+owner_team: net-automation-lagos

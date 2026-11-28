@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph PolicyPlane["Policy and Doctor Checks"]
+        Cfg["config/network_automation_defaults.json"]
+        Doc["scripts/doctor.py"]
+        Rego["policies/network_automation.rego"]
+    end
+
+    subgraph RolesAndModules["Ansible Roles and Terraform Modules"]
+        BgpRole["ansible/roles/bgp_peering"]
+        VlanRole["ansible/roles/vlan_segment"]
+        FabricMod["infra/modules/fabric-leaf-spine"]
+        PeerMod["infra/modules/transit-peering"]
+        BgpRole --> FabricMod
+        VlanRole --> PeerMod
+    end
+
+    Doc --> Cfg
+    Rego -.->|"Policy rule reference"| FabricMod
